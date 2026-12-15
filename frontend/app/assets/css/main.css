@@ -3703,6 +3703,10 @@ body {
     border-left: 1px solid color-mix(in srgb, var(--forest) 16%, transparent);
   }
 
+  .profile-page .profile-account-actions {
+    justify-content: center;
+  }
+
   .profile-page .profile-header .secondary-button {
     width: min(210px, 100%);
     min-height: 44px;

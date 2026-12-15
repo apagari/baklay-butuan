@@ -160,7 +160,7 @@ Two developers work on the backend.
 
 ## Definition of done
 
-Status on 2026-12-13. ✅ = verified in code, tests, the databases, or the platform dashboards; ☐ = still open.
+Status on 2026-12-15. ✅ = verified in code, tests, the databases, or the platform dashboards; ☐ = still open.
 
 - ✅ Columns, types, nullability, constraints, and indexes match the finalized ERD (three CHECKs and all ten indexes present on `baklay-dev`; both UNIQUE pairs enforced, as the e2e 409s show)
 - ✅ No response contains `password_hash`, or another user's email, role, or admin status (global `omit`, mappers, e2e and Postman checks, no Swagger schema exposes it)
@@ -174,5 +174,5 @@ Status on 2026-12-13. ✅ = verified in code, tests, the databases, or the platf
 - ✅ Uploaded images survive a Render redeploy (Render runs `STORAGE_DRIVER=supabase` with all three `SUPABASE_*` variables set; the public `baklay-images` bucket exists on `baklay-prod`)
 - ✅ Supabase Data API is off in both projects (dashboard check), and RLS is on for all nine tables on `baklay-dev` and `baklay-prod`
 - ✅ `baklay-prod` has only received `migrate deploy`; no developer `.env` points at it (checked 2026-12-13: only `init` in `_prisma_migrations`, `prisma migrate status` up to date, Dev A's `.env` is a different project)
-- ☐ The Nuxt app holds no Supabase key or client; every request goes through the API (no Supabase key, client, or committed `.env` on any frontend branch; the frontend still calls a `json-server` mock, so the API half is open until it is wired to `/api`)
+- ✅ The Nuxt app holds no Supabase key or client; every request goes through the API (no Supabase reference or committed `.env` in `frontend/`, the `json-server` mock is removed; the deployed site calls the Render API, checked end to end on 2026-12-15)
 - ✅ Nothing out of scope has been built (payments, maps, notifications, real-time push, social login, password-reset email, email change, review flagging)

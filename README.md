@@ -12,7 +12,7 @@ frontend/ (Nuxt 4, Vercel) ──HTTPS + JWT──▶ backend/ (NestJS 11, Rende
 | [`backend/`](backend/README.md) | NestJS 11 REST API, Prisma 7, Supabase PostgreSQL and Storage | Render (root directory `backend`) |
 | [`frontend/`](frontend/README.md) | Nuxt 4 client-rendered app, Vue 3, Pinia | Vercel (root directory `frontend`) |
 
-- API: https://baklay-butuan-api.onrender.com/api (Swagger docs at `/api/docs`)
+- API: https://baklay-butuan.onrender.com/api (Swagger docs at `/api/docs`)
 
 ## Running locally
 

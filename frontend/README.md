@@ -71,7 +71,7 @@ Vercel deploys `main` of `apagari/baklay-butuan` from the `frontend/` folder.
 |---|---|
 | Root directory | `frontend` |
 | Framework preset | Nuxt.js (build command `npm run build`) |
-| Environment variable | `NUXT_PUBLIC_API_BASE=https://baklay-butuan-api.onrender.com/api` |
+| Environment variable | `NUXT_PUBLIC_API_BASE=https://baklay-butuan.onrender.com/api` |
 
 Add the site's address to the API's `CORS_ORIGINS` on Render. The free API sleeps after 15 idle minutes, so the first request after a pause can take up to a minute.
 

@@ -1,0 +1,601 @@
+/*
+ * Motion and finishing touches.
+ * Shared timing tokens and keyframes. Anything that moves only runs when the
+ * visitor has not asked for reduced motion, and hover effects only apply on
+ * devices that can hover.
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 650ms;
+}
+
+::selection {
+  color: var(--theme-ivory);
+  background: var(--theme-moss);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes fade-up-small {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.98;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.97;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.08;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.07;
+  }
+}
+
+@keyframes drift {
+  50% {
+    translate: 0 -16px;
+  }
+}
+
+@keyframes nudge {
+  20%,
+  60% {
+    translate: -4px 0;
+  }
+  40%,
+  80% {
+    translate: 4px 0;
+  }
+}
+
+@media print {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+  }
+}
+
+/* --- Components ------------------------------------------------------- */
+
+a {
+  transition: color var(--duration-fast) ease;
+}
+
+:is(input, select, textarea) {
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+/* Buttons: colors always fade; lift and press need motion. */
+:is(
+    .primary-button,
+    .secondary-button,
+    .signup-button,
+    .nav-text-button,
+    .heritage-button,
+    .clear-button,
+    .back-button,
+    .profile-upload,
+    .featured-carousel-controls button,
+    .filter-button,
+    .forgot-button,
+    .review-delete,
+    .profile-remove
+  ) {
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) var(--ease-out),
+    translate var(--duration-base) var(--ease-out),
+    scale var(--duration-fast) ease;
+}
+
+:is(.primary-button, .heritage-button, .featured-heading-actions a, .review-place, .text-link) svg {
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
+.account-menu :is(a, button),
+.suggestion,
+.site-footer-links a {
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+/* Photos fade in once they have loaded. */
+.place-image img {
+  transition:
+    opacity 450ms ease,
+    scale var(--duration-slow) var(--ease-out);
+}
+
+.place-image img:not([data-loaded]) {
+  opacity: 0;
+  transition: none;
+}
+
+.favorite-button svg {
+  transition:
+    scale var(--duration-base) var(--ease-spring),
+    fill var(--duration-fast) ease;
+}
+
+.profile-avatar-link .user-avatar {
+  transition:
+    scale var(--duration-base) var(--ease-spring),
+    box-shadow var(--duration-base) ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.primary-button, .signup-button, .heritage-button, .profile-upload):hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 22px -10px rgb(17 27 10 / 45%);
+  }
+
+  :is(.secondary-button, .nav-text-button, .back-button, .featured-carousel-controls button, .filter-button):hover,
+  .clear-button:not(:disabled):hover {
+    translate: 0 -1px;
+  }
+
+  :is(.primary-button, .heritage-button, .featured-heading-actions a, .review-place):hover svg,
+  :is(.place-card-link, .result-card-link):hover .text-link svg {
+    translate: 3px 0;
+  }
+
+  .place-card {
+    transition: translate var(--duration-base) var(--ease-out);
+  }
+
+  .place-card:hover {
+    translate: 0 -3px;
+  }
+
+  :is(.place-card, .result-card):hover .place-image img {
+    scale: 1.045;
+  }
+
+  .profile-avatar-link:hover .user-avatar {
+    scale: 1.06;
+  }
+
+  .modal-close {
+    transition: rotate var(--duration-base) var(--ease-out);
+  }
+
+  .modal-close:hover {
+    rotate: 90deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+      .primary-button,
+      .secondary-button,
+      .signup-button,
+      .heritage-button,
+      .clear-button:not(:disabled),
+      .back-button,
+      .profile-upload,
+      .featured-carousel-controls button,
+      .filter-button,
+      .menu-button,
+      .account-button
+    ):active {
+    scale: 0.97;
+    translate: 0 0;
+  }
+
+  .favorite-button:active svg {
+    scale: 0.78;
+  }
+
+  .account-menu {
+    transform-origin: top right;
+    animation: rise-in var(--duration-base) var(--ease-out);
+  }
+
+  .suggestions {
+    transform-origin: top center;
+    animation: rise-in var(--duration-base) var(--ease-out);
+  }
+
+  .modal-backdrop {
+    animation: fade-in var(--duration-base) ease-out;
+  }
+
+  .modal-backdrop > [role="dialog"] {
+    animation: dialog-in 380ms var(--ease-out);
+  }
+}
+
+/* Cross-fade when switching between light and dark mode. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* --- Navigation ------------------------------------------------------- */
+
+/* Pages fade and rise slightly as they change. */
+.page-enter-active,
+.layout-enter-active {
+  transition:
+    opacity 320ms var(--ease-out),
+    translate 320ms var(--ease-out);
+}
+
+.page-leave-active,
+.layout-leave-active {
+  transition: opacity 160ms ease-in;
+}
+
+.page-enter-from,
+.page-leave-to,
+.layout-enter-from,
+.layout-leave-to {
+  opacity: 0;
+}
+
+/* The navigation underline grows from the left. */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  height: 2px;
+  background: var(--forest, #2e3d19);
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale var(--duration-base) var(--ease-out);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after,
+.nav-links a.is-active::after {
+  scale: 1 1;
+}
+
+/* The bar casts a soft shadow once the page scrolls. */
+.global-nav {
+  transition: box-shadow var(--duration-base) ease;
+}
+
+.global-nav[data-scrolled] {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--theme-forest) 14%, transparent),
+    0 12px 30px -18px rgb(17 27 10 / 35%);
+}
+
+/* Anchored content clears the sticky bar. */
+:target,
+#main-content {
+  scroll-margin-top: 96px;
+}
+
+.menu-button svg {
+  transition: rotate var(--duration-base) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter-from,
+  .layout-enter-from {
+    translate: 0 10px;
+  }
+
+  .menu-button[aria-expanded="true"] svg {
+    rotate: 90deg;
+  }
+
+  .mobile-nav {
+    transform-origin: top right;
+    animation: rise-in var(--duration-base) var(--ease-out);
+  }
+
+  .mobile-nav > * {
+    animation: fade-up-small 360ms var(--ease-out) backwards;
+  }
+
+  .mobile-nav > :nth-child(2) { animation-delay: 25ms; }
+  .mobile-nav > :nth-child(3) { animation-delay: 50ms; }
+  .mobile-nav > :nth-child(4) { animation-delay: 75ms; }
+  .mobile-nav > :nth-child(5) { animation-delay: 100ms; }
+  .mobile-nav > :nth-child(6) { animation-delay: 125ms; }
+  .mobile-nav > :nth-child(7) { animation-delay: 150ms; }
+  .mobile-nav > :nth-child(8) { animation-delay: 175ms; }
+  .mobile-nav > :nth-child(n + 9) { animation-delay: 200ms; }
+}
+
+/* --- Home ------------------------------------------------------------- */
+
+/* Sections fade up as they scroll into view (see plugins/motion.client.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"] {
+    opacity: 0;
+  }
+
+  [data-reveal="shown"] {
+    animation: fade-up 700ms var(--ease-out) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .hero-background img {
+    animation: settle 1800ms var(--ease-out) both;
+  }
+
+  .hero-copy > * {
+    animation: fade-up 800ms var(--ease-out) backwards;
+  }
+
+  .hero-copy > :nth-child(2) { animation-delay: 90ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 180ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 270ms; }
+
+  .hero-note {
+    animation: fade-in 900ms ease 450ms backwards;
+  }
+
+  .category-grid > .category {
+    animation: fade-up 700ms var(--ease-out) backwards;
+  }
+
+  .category-grid > :nth-child(1) { animation-delay: 320ms; }
+  .category-grid > :nth-child(2) { animation-delay: 390ms; }
+  .category-grid > :nth-child(3) { animation-delay: 460ms; }
+  .category-grid > :nth-child(4) { animation-delay: 530ms; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-icon {
+    transition: scale var(--duration-base) var(--ease-spring);
+  }
+
+  .category:hover .category-icon {
+    scale: 1.1;
+  }
+
+  .category > svg:last-child {
+    transition: translate var(--duration-base) var(--ease-out);
+  }
+
+  .category:hover > svg:last-child {
+    translate: 3px 0;
+  }
+}
+
+/* --- Explore ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero .page-width > * {
+    animation: fade-up 700ms var(--ease-out) backwards;
+  }
+
+  .page-hero .page-width > :nth-child(2) { animation-delay: 70ms; }
+  .page-hero .page-width > :nth-child(3) { animation-delay: 140ms; }
+  .page-hero .page-width > :nth-child(4) { animation-delay: 210ms; }
+
+  .no-results {
+    animation: fade-up 500ms var(--ease-out);
+  }
+}
+
+/* --- Community -------------------------------------------------------- */
+
+.star-picker button {
+  transition:
+    scale var(--duration-base) var(--ease-spring),
+    color var(--duration-fast) ease;
+}
+
+.star-picker svg {
+  transition: fill var(--duration-fast) ease;
+}
+
+.upload-area {
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .star-picker button:hover {
+    scale: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .community-hero-grid > div > * {
+    animation: fade-up 700ms var(--ease-out) backwards;
+  }
+
+  .community-hero-grid > div > :nth-child(2) { animation-delay: 70ms; }
+  .community-hero-grid > div > :nth-child(3) { animation-delay: 140ms; }
+  .community-hero-grid > div > :nth-child(4) { animation-delay: 210ms; }
+
+  .community-hero-grid > :last-child {
+    animation: fade-in 900ms ease 200ms backwards;
+  }
+
+  .confirmation-icon {
+    animation: pop-in 520ms var(--ease-spring) both;
+  }
+
+  .confirmation-state > :not(.confirmation-icon) {
+    animation: fade-up 500ms var(--ease-out) 120ms backwards;
+  }
+
+  .form-error {
+    animation:
+      fade-in 200ms ease,
+      nudge 380ms ease;
+  }
+}
+
+/* --- Destination details ---------------------------------------------- */
+
+.gallery-thumbnails button {
+  transition:
+    border-color var(--duration-fast) ease,
+    translate var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-thumbnails button:hover {
+    translate: 0 -2px;
+  }
+
+  .gallery-thumbnails button:hover .place-image img {
+    scale: 1.06;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail-header > * {
+    animation: fade-up 650ms var(--ease-out) backwards;
+  }
+
+  .detail-header > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .detail-gallery {
+    animation: fade-in 800ms ease 120ms backwards;
+  }
+}
+
+/* --- Sign in --------------------------------------------------------- */
+
+.password-field button,
+.auth-switch a {
+  transition:
+    color var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-container {
+    animation: dialog-in 700ms var(--ease-out) backwards;
+  }
+
+  .auth-theme-toggle {
+    animation: fade-in 600ms ease 300ms backwards;
+  }
+
+  .auth-decoration-one {
+    animation: drift 11s ease-in-out infinite;
+  }
+
+  .auth-decoration-two {
+    animation: drift 13s ease-in-out -4s infinite reverse;
+  }
+}
+
+/* --- Profile ---------------------------------------------------------- */
+
+.profile-tabs button {
+  transition:
+    color var(--duration-fast) ease,
+    border-color var(--duration-base) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.profile-review-card {
+  transition:
+    translate var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .profile-review-card:hover {
+    translate: 0 -2px;
+    box-shadow: 0 16px 35px color-mix(in srgb, var(--theme-forest) 10%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-photo-control .user-avatar {
+    animation: pop-in 600ms var(--ease-spring) backwards;
+  }
+
+  .profile-header > div:last-child > * {
+    animation: fade-up 650ms var(--ease-out) backwards;
+  }
+
+  .profile-header > div:last-child > :nth-child(2) { animation-delay: 50ms; }
+  .profile-header > div:last-child > :nth-child(3) { animation-delay: 100ms; }
+  .profile-header > div:last-child > :nth-child(4) { animation-delay: 150ms; }
+  .profile-header > div:last-child > :nth-child(n + 5) { animation-delay: 200ms; }
+}
+
+/* --- Small screens ---------------------------------------------------- */
+
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+  /* Shorter, quicker entrances on phones. */
+  [data-reveal="shown"] {
+    animation-duration: 550ms;
+  }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  /* Tap feedback where there is no hover. */
+  :is(.result-card, .place-card, .category, .feed-card):active {
+    scale: 0.99;
+  }
+
+  :is(.result-card, .place-card, .category, .feed-card) {
+    transition: scale var(--duration-fast) ease;
+  }
+}
